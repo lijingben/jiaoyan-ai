@@ -1,0 +1,5 @@
+import React from 'react';
+import { ChevronRight, Sparkles } from 'lucide-react';
+export function BrandMark(){return <span className="brand-glyph" aria-label="椒研 AI 标志"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 25.5V12"/><path d="M16 17c-5.2 0-8-3.2-8-8 5.2 0 8 3.2 8 8Z"/><path d="M16 14c0-5.2 3.2-8 8-8 0 5.2-3.2 8-8 8Z"/><circle cx="25.5" cy="22.5" r="2"/></svg></span>}
+export function Sidebar({ pages, page, go }) { return <aside className="sidebar"><div className="brand"><BrandMark/><div>椒研 <b>AI</b><small>AI语文教学助手</small></div></div><small className="side-label">我的教学工作台</small><nav>{pages.map(({id,label,icon:Icon})=><button key={id} className={page===id?'active':''} onClick={()=>go(id)}><Icon size={18}/><span>{label}</span></button>)}</nav><div className="profile"><i>李</i><div><b>李老师</b><small>小学语文教师 · 六年级</small></div><ChevronRight size={15}/></div></aside> }
+export function Topbar({ page }) { return <header className="topbar"><div>椒研 AI <ChevronRight size={14}/> <b>{page}</b></div><div className="top-status"><Sparkles size={14}/> AI语文教学助手</div></header> }
